@@ -1,0 +1,16 @@
+{
+  "name": "capq-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local JSON queue for image caption jobs.",
+  "author": "Gavin Mercer",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/queue.test.ts"
+  }
+}
