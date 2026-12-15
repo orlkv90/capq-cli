@@ -60,3 +60,10 @@ test('parseArgs reads store and note flags', () => {
   assert.equal(opts.note, 'ok');
   assert.equal(opts.json, true);
 });
+
+test('setStatus records an optional failure note', () => {
+  const { store } = addSources(emptyStore(), ['a.png'], NOW);
+  const job = setStatus(store, store.jobs[0].id, 'failed', NOW, 'decode error');
+  assert.equal(job?.status, 'failed');
+  assert.equal(job?.note, 'decode error');
+});
